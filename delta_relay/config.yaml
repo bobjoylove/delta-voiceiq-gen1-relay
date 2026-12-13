@@ -1,0 +1,48 @@
+name: Delta Faucet Relay
+version: "0.5.0"
+slug: delta_relay
+description: Local control for Delta VoiceIQ Gen 1 faucets (unofficial). Stands in for Delta's cloud hub and bridges the faucet to Home Assistant over MQTT.
+url: https://github.com/bobjoylove/delta-voiceiq-gen1-relay
+arch:
+  - aarch64
+  - amd64
+startup: services
+boot: auto
+init: false
+watchdog: tcp://[HOST]:[PORT:8883]
+ports:
+  8883/tcp: 8883
+ports_description:
+  8883/tcp: Faucet MQTT/TLS (stand-in for Delta's Azure IoT Hub)
+map:
+  - type: share
+    read_only: false
+services:
+  - mqtt:need
+options:
+  faucet_ip: ""
+  auto_setup: true
+  mode: hybrid
+  device_name: Delta Faucet
+  mqtt_host: core-mosquitto
+  mqtt_port: 1883
+  mqtt_user: ""
+  mqtt_pass: ""
+  hub_fallback_ip: 20.44.8.224
+  handwash_seconds: 5
+  block_unknown_cloud_messages: true
+  allow_raw: false
+schema:
+  faucet_ip: str?
+  auto_setup: bool
+  mode: list(hybrid|local)
+  device_id: str?
+  device_name: str
+  mqtt_host: str
+  mqtt_port: port
+  mqtt_user: str?
+  mqtt_pass: password?
+  hub_fallback_ip: str
+  handwash_seconds: float(1,60)
+  block_unknown_cloud_messages: bool
+  allow_raw: bool

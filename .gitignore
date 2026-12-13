@@ -1,0 +1,12 @@
+# Never commit faucet identities, keys or captures
+*.key
+*.pem
+*.crt
+*.der
+*.p12
+capture.jsonl*
+totals.json
+bc2025-backup-*
+__pycache__/
+*.pyc
+.DS_Store

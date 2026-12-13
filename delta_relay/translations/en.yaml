@@ -1,0 +1,69 @@
+configuration:
+  faucet_ip:
+    name: Faucet IP address
+    description: >-
+      The faucet's IP address. Required for automatic setup, and only this
+      address may connect to the relay (without it, any device on your network
+      could pose as the faucet and use its Delta cloud identity). Give the
+      faucet a fixed IP (DHCP reservation) first. Several addresses can be
+      comma-separated; setup uses the first.
+  auto_setup:
+    name: Set up the faucet automatically
+    description: >-
+      On every start, copy the faucet's certificate, install this add-on's
+      certificate on the faucet (the original is backed up) and check the DNS
+      override. Safe to leave on: steps already done are skipped.
+  mode:
+    name: Mode
+    description: >-
+      hybrid = relay to Delta's cloud so the Delta app and Alexa keep working
+      (falls back to local if the cloud is unreachable). local = never contact
+      Delta; Home Assistant control only (the Delta app and Alexa stop working).
+  device_id:
+    name: Faucet device ID
+    description: >-
+      Leave empty: it is read from the faucet automatically. It is the faucet's
+      Wi-Fi MAC address without colons.
+  device_name:
+    name: Device name in Home Assistant
+    description: >-
+      Name of the Home Assistant device. Entity IDs are based on it when they
+      are first created.
+  mqtt_host:
+    name: MQTT broker host
+    description: Usually core-mosquitto (the Mosquitto broker add-on).
+  mqtt_port:
+    name: MQTT broker port
+    description: Usually 1883.
+  mqtt_user:
+    name: MQTT username
+    description: >-
+      A Home Assistant user the Mosquitto broker accepts. Create a dedicated
+      non-admin user for this add-on.
+  mqtt_pass:
+    name: MQTT password
+    description: >-
+      Password for the MQTT user. Check it is still set after updating the
+      add-on.
+  hub_fallback_ip:
+    name: Delta hub fallback IP
+    description: >-
+      Used only if the public DNS lookup of Delta's hub fails and no earlier
+      lookup is cached. Leave the default unless Delta moves the hub.
+  handwash_seconds:
+    name: Hand wash duration (seconds)
+    description: How long the water runs for the Hand wash button.
+  block_unknown_cloud_messages:
+    name: Block unknown messages from Delta's cloud
+    description: >-
+      Recommended: on. Only water on/off, dispense and warm-up commands from
+      Delta's cloud reach the faucet; anything else (for example a firmware
+      update that could break this add-on) is blocked, logged and shown in the
+      "Blocked cloud message" sensor. Turn off only if you want Delta to be able
+      to send the faucet anything, including updates.
+  allow_raw:
+    name: Allow raw commands
+    description: >-
+      For experiments only: lets anything that can publish to the MQTT topic
+      delta_faucet/<id>/cmd/raw send arbitrary messages to the faucet. Leave
+      off.
